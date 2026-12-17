@@ -1,4 +1,7 @@
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { promisify } from 'node:util';
 import type { UsageEvent } from './pricing.js';
 
@@ -269,8 +272,24 @@ export function parseAgyUsageJson(rawJson: string): CliUsageSnapshot {
 const QUOTA_CACHE_TTL_MS = 60_000;
 let cachedQuota: { expiresAt: number; snapshot: CliUsageSnapshot } | null = null;
 
+function resolveAgyBinary(): string {
+  if (process.platform === 'win32') {
+    const localAppData = process.env.LOCALAPPDATA;
+    if (localAppData) {
+      const candidate = join(localAppData, 'agy', 'bin', 'agy.exe');
+      if (existsSync(candidate)) return candidate;
+    }
+  } else {
+    const home = homedir();
+    for (const candidate of [join(home, '.local', 'bin', 'agy'), join(home, '.gemini', 'bin', 'agy')]) {
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return 'agy';
+}
+
 /**
- * Reads quota from the official `agy usage --json` CLI command when `agy` is on PATH.
+ * Reads quota from the official `agy usage --json` CLI command when `agy` is installed.
  * Uses a 60s in-memory cache and fails gracefully when `agy` is not installed.
  */
 export async function readAgyUsageSnapshot(forceRefresh = false): Promise<CliUsageSnapshot> {
@@ -280,7 +299,8 @@ export async function readAgyUsageSnapshot(forceRefresh = false): Promise<CliUsa
   }
 
   try {
-    const { stdout } = await execFileAsync('agy', ['usage', '--json'], {
+    const agyBin = resolveAgyBinary();
+    const { stdout } = await execFileAsync(agyBin, ['usage', '--json'], {
       timeout: 4_000,
       windowsHide: true,
     });

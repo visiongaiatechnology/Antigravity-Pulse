@@ -49,11 +49,18 @@
 
 The Antigravity Desktop App does not expose a public plugin API for your remaining 5-hour or weekly plan quotas. To display your **5h Limit** and **Weekly Limit** percentages directly inside Antigravity Pulse, install the official **Antigravity CLI (`agy` >= v1.5.22)** and ensure `agy` is on your `PATH`:
 
-1. Download and install the Antigravity CLI from [antigravity.google/download](https://antigravity.google/download) (or your OS package instructions in the official CLI docs).
-2. Sign in once in your terminal:
+1. Install the Antigravity CLI (`agy`) using the official installer:
+
+   - **Windows (PowerShell):**
+     ```powershell
+     irm https://antigravity.google/cli/install.ps1 | iex
+     ```
+   - **macOS / Linux:** Follow the official installer on [antigravity.google/docs/getting-started](https://antigravity.google/docs/getting-started).
+
+2. Sign in once in your terminal (shares credentials with the Antigravity App via the OS keyring):
 
    ```bash
-   agy auth login
+   agy login
    ```
 
 3. Verify that quota JSON output works:
