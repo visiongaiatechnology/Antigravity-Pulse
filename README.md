@@ -5,7 +5,7 @@
 > *Independent community plugin for the Google Antigravity App. Not affiliated with, endorsed by, or sponsored by Google LLC or DeepSeek.*
 
 > **Beta & Security Notice:**
-> **Antigravity Pulse (`v0.1.1` Beta)** is an early-stage beta release. It may contain bugs, incomplete edge-case handling, or undiscovered security vulnerabilities. Use it at your own risk, review the source code before deploying in sensitive environments, and report any security findings privately via [SECURITY.md](SECURITY.md).
+> **Antigravity Pulse (`v0.1.2` Beta)** is an early-stage beta release. It may contain bugs, incomplete edge-case handling, or undiscovered security vulnerabilities. Use it at your own risk, review the source code before deploying in sensitive environments, and report any security findings privately via [SECURITY.md](SECURITY.md).
 
 **Antigravity Pulse** is a local-first telemetry plugin and **MCP App** for the **Google Antigravity App**. It reads local session metadata (`transcript.jsonl`) to display:
 

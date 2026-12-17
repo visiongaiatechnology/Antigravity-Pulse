@@ -2,6 +2,11 @@
 
 All notable changes to **Antigravity Pulse** are documented in this file.
 
+## [0.1.2] - 2026-12-17
+
+### Added
+- Automated GitHub Actions release workflow (`.github/workflows/release.yml`) that verifies tests/build and publishes the tagged `.zip` + `.sha256` assets as `latest` release on GitHub.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added

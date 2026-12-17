@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "antigravity-pulse",
   "displayName": "Antigravity Pulse",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local-first Gemini token telemetry, cache efficiency, and deterministic USD cost estimator for Google Antigravity. Independent community project by VisionGaiaTechnology.",
   "author": {
     "name": "VisionGaiaTechnology",
