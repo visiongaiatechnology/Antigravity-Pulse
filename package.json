@@ -1,0 +1,23 @@
+{
+  "name": "antigravity-pulse",
+  "version": "0.1.0",
+  "description": "Local-first Gemini usage, cache efficiency, and deterministic USD cost telemetry plugin for Google Antigravity.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test dist-tests/**/*.test.js",
+    "test:build": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc --noEmit",
+    "package": "node scripts/package-plugin.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

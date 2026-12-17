@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pulse": {
+      "command": "node",
+      "args": ["dist/server.mjs"]
+    }
+  }
+}

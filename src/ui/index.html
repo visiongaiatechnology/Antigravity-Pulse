@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <title>Antigravity Pulse</title>
+  <style>/* __INLINE_CSS__ */</style>
+</head>
+<body>
+  <main id="app" class="pulse-shell" data-state="neutral" aria-live="polite">
+    <div class="pulse-ambience" aria-hidden="true"></div>
+
+    <header class="pulse-brand-bar">
+      <a
+        id="vgt-credit-link"
+        class="vgt-credit"
+        href="https://visiongaiatechnology.de"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="vgt-dot" aria-hidden="true"></span>
+        <span id="vgt-credit-text">Designed by VisionGaiaTechnology</span>
+      </a>
+      <div class="header-controls">
+        <label for="locale-select" class="sr-only" id="locale-select-label">Language</label>
+        <select id="locale-select" class="compact-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="zh">ZH</option>
+          <option value="ja">JA</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="ru">RU</option>
+          <option value="pt">PT</option>
+        </select>
+        <button id="refresh-btn" type="button" class="refresh-link">
+          <span aria-hidden="true">↻</span>
+          <span id="refresh-btn-label">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="pulse-glass pulse-hero">
+      <div class="hero-top">
+        <span id="status-badge" class="status-pill status-neutral">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">No telemetry</span>
+        </span>
+        <div class="hero-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 13h3.6l2.3-5.8 3.4 9.4 2.3-4.6H21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-identity">
+        <span id="app-title" class="eyebrow-label">Antigravity Pulse</span>
+        <div id="model-tier-chip" class="hero-model">—</div>
+        <div class="session-row">
+          <label for="session-select" id="session-label" class="meta-label">Session</label>
+          <select id="session-select" class="session-select"></select>
+        </div>
+      </div>
+    </section>
+
+    <section id="unpriced-banner" class="notice-banner hidden" role="status">
+      <span aria-hidden="true">⚠</span>
+      <span id="unpriced-banner-text"></span>
+    </section>
+
+    <section id="empty-state" class="pulse-glass pulse-card hidden">
+      <p id="empty-state-text" class="empty-text"></p>
+    </section>
+
+    <div id="telemetry-content" class="pulse-stack">
+      <section class="pulse-glass pulse-cost">
+        <div class="cost-head">
+          <span id="hero-cost-label" class="eyebrow-label">Estimated Session Cost (API Eq.)</span>
+          <span id="hero-cost-note" class="cost-badge-note">API Eq.</span>
+        </div>
+        <div id="hero-cost-value" class="cost-amount">$0.00</div>
+
+        <div class="metric-row">
+          <div class="metric-cell">
+            <span id="kpi-savings-label" class="metric-label">Cache Savings</span>
+            <strong id="kpi-savings-value" class="metric-value metric-success">—</strong>
+          </div>
+          <div class="metric-cell">
+            <span id="kpi-hitrate-label" class="metric-label">Cache Hit Rate</span>
+            <strong id="kpi-hitrate-value" class="metric-value">—</strong>
+            <div class="progress-track" aria-hidden="true">
+              <div id="cache-bar-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pulse-ledger">
+        <h2 id="buckets-title" class="section-heading">Token Buckets</h2>
+        <dl class="ledger-list">
+          <div class="ledger-row">
+            <dt id="label-uncached-in">Uncached Input</dt>
+            <dd id="val-uncached-in">0</dd>
+          </div>
+          <div class="ledger-row">
+            <dt id="label-cache-hit">Cache Hit</dt>
+            <dd id="val-cache-hit">0</dd>
+          </div>
+          <div id="row-cache-write" class="ledger-row hidden">
+            <dt id="label-cache-write">Cache Write</dt>
+            <dd id="val-cache-write">0</dd>
+          </div>
+          <div class="ledger-row">
+            <dt id="label-output">Output (incl. thinking)</dt>
+            <dd id="val-output">0</dd>
+          </div>
+          <div class="ledger-row ledger-row-total">
+            <dt id="label-total">Total Tokens</dt>
+            <dd id="val-total">0</dd>
+          </div>
+        </dl>
+
+        <div class="quota-block">
+          <span id="label-quota" class="meta-label">Plan Quota / Balance</span>
+          <span id="val-quota" class="quota-value">—</span>
+        </div>
+      </section>
+
+      <section class="pulse-ledger">
+        <h2 id="recent-title" class="section-heading">Recent Turns (Metadata Only)</h2>
+        <div class="table-wrap">
+          <table class="turns-table">
+            <thead>
+              <tr>
+                <th id="th-turn">#</th>
+                <th id="th-model">Model</th>
+                <th id="th-tokens" class="num">In / Hit / Out</th>
+                <th id="th-cost" class="num">Est. USD</th>
+              </tr>
+            </thead>
+            <tbody id="turns-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="pulse-footer">
+      <div id="footer-pricing"></div>
+      <div id="footer-privacy"></div>
+    </footer>
+  </main>
+  <script type="module">/* __INLINE_JS__ */</script>
+</body>
+</html>

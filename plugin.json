@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-pulse",
+  "displayName": "Antigravity Pulse",
+  "version": "0.1.0",
+  "description": "Local-first Gemini token telemetry, cache efficiency, and deterministic USD cost estimator for Google Antigravity. Independent community project by VisionGaiaTechnology.",
+  "author": {
+    "name": "VisionGaiaTechnology",
+    "url": "https://visiongaiatechnology.de"
+  },
+  "homepage": "https://visiongaiatechnology.de",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Antigravity Pulse side panel",
+    "Show an inline Antigravity Pulse summary for this session",
+    "Explain my cache hit rate and estimated Gemini API cost"
+  ]
+}

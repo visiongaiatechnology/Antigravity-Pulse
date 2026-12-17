@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to **Antigravity Pulse** are documented in this file.
+
+## [0.1.0] - 2026-12-17
+
+### Added
+- Native **Antigravity App Plugin** (`plugin.json`, `mcp_config.json`, `assets/logo.svg`) with **MCP App** UI (`aux_pane` side panel, `global` sidebar view, and `inline` chat card).
+- Deterministic integer **nano-USD** (`BigInt`) pricing engine (`src/core/pricing.ts`, `src/core/pricing-data.ts`) with verified Gemini API Paid-Tier rates (retrieved `2026-12-17`), time-windowed schedules (`2027-01-01` Flash rate transition, `2027-01-12` Gemini 4 cache-write change), `<=200k` / `>200k` context tiers, and `Standard` / `Batch` / `Flex` tiers.
+- Privacy-preserving `transcript.jsonl` metadata parser (`src/core/transcript.ts`) that extracts only token counts, model names, and timestamps without reading or storing prompt contents.
+- Optional Antigravity CLI (`agy`) `statusLine` JSON adapter (`src/core/cli-adapter.ts`).
+- Compact **Glass Pulse** UI (`src/ui/`) with strict CSP, `backdrop-filter` fallback, `prefers-reduced-motion` and `forced-colors` support, and header credit linking to `https://visiongaiatechnology.de`.
+- Full localization across 8 languages (`en`, `de`, `zh`, `ja`, `es`, `fr`, `ru`, `pt`) with `Intl` formatting.
+- Unit test suite covering pricing, cache math, transcript parsing, CLI adapter, and i18n key parity.

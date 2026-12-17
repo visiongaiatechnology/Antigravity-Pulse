@@ -1,0 +1,16 @@
+Antigravity Pulse
+Copyright 2026 VisionGaiaTechnology (https://visiongaiatechnology.de)
+
+Independent community project by VisionGaiaTechnology.
+Not affiliated with, endorsed by, or sponsored by Google LLC, Google DeepMind,
+or DeepSeek. "Antigravity" and "Gemini" are trademarks of Google LLC.
+
+Pricing Data Attribution:
+- Gemini Developer API pricing schedules bundled in src/core/pricing-data.ts
+  were retrieved from https://ai.google.dev/gemini-api/docs/pricing on
+  2026-12-17.
+
+Third-Party Open-Source Components (bundled into dist/server.mjs and dist/ui.html):
+- @modelcontextprotocol/sdk (MIT License)
+- @modelcontextprotocol/ext-apps (MIT License)
+- zod (MIT License)
