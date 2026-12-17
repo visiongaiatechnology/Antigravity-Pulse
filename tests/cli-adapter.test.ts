@@ -48,3 +48,49 @@ test('parseAgyUsageJson extracts 5h and weekly Gemini limits', () => {
   assert.equal(parsed.fiveHour?.remainingPercent, 72);
   assert.equal(parsed.weekly?.remainingPercent, 20);
 });
+
+test('parseAgyUsageJson extracts command.data.groups[].buckets[] from agy 1.5.32 output', () => {
+  const json = JSON.stringify({
+    status: 'SUCCESS',
+    command: {
+      name: 'usage',
+      data: {
+        groups: [
+          {
+            name: 'Gemini Models',
+            buckets: [
+              {
+                id: 'gemini-weekly',
+                name: 'Weekly Limit Remaining',
+                window: 'weekly',
+                remaining_fraction: 0.195,
+                reset_time: '2026-12-19T22:03:44Z',
+              },
+              {
+                id: 'gemini-5h',
+                name: 'Five Hour Limit Remaining',
+                window: '5h',
+                remaining_fraction: 0.711,
+                reset_time: '2026-12-17T13:29:26Z',
+              },
+            ],
+          },
+          {
+            name: 'Claude and GPT models',
+            buckets: [
+              { id: '3p-weekly', window: 'weekly', remaining_fraction: 1 },
+              { id: '3p-5h', window: '5h', remaining_fraction: 1 },
+            ],
+          },
+        ],
+      },
+    },
+  });
+
+  const parsed = parseAgyUsageJson(json);
+  assert.equal(parsed.available, true);
+  assert.equal(parsed.source, 'agy_cli');
+  assert.equal(parsed.weekly?.remainingPercent, 19.5);
+  assert.equal(parsed.fiveHour?.remainingPercent, 71.1);
+  assert.equal(parsed.weekly?.resetTimeIso, '2026-12-19T22:03:44Z');
+});

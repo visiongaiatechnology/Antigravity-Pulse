@@ -217,6 +217,25 @@ export function parseAgyUsageJson(rawJson: string): CliUsageSnapshot {
     if (obj.quota && typeof obj.quota === 'object' && !Array.isArray(obj.quota)) {
       return parseCliStatusLinePayload(rawJson).quota;
     }
+
+    // Official `agy usage --json` (v1.5.32+) shape: command.data.groups[].buckets[]
+    const cmd = obj.command as Record<string, unknown> | undefined;
+    const cmdData = cmd?.data as Record<string, unknown> | undefined;
+    if (cmdData && Array.isArray(cmdData.groups)) {
+      for (const grp of cmdData.groups) {
+        if (!grp || typeof grp !== 'object') continue;
+        const gObj = grp as Record<string, unknown>;
+        const gName = typeof gObj.name === 'string' ? gObj.name : '';
+        if (Array.isArray(gObj.buckets)) {
+          for (const b of gObj.buckets) {
+            if (b && typeof b === 'object') {
+              rows.push({ ...(b as Record<string, unknown>), model_group: gName });
+            }
+          }
+        }
+      }
+    }
+
     const candidateArrays = [obj.quotas, obj.limits, obj.items, obj.rows, obj.usage];
     for (const arr of candidateArrays) {
       if (Array.isArray(arr)) {
