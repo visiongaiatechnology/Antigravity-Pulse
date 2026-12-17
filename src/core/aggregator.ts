@@ -1,3 +1,4 @@
+import type { CliUsageSnapshot } from './cli-adapter.js';
 import {
   nanoUsdToDisplayNumber,
   priceUsageEvent,
@@ -52,11 +53,7 @@ export interface AggregatedPulseReport {
     cacheSavingsUsd: number | null;
     cacheSavingsNanoUsd: string;
   };
-  quota: {
-    available: boolean;
-    source: 'agy_cli' | 'unavailable';
-    summaryText: string | null;
-  };
+  quota: CliUsageSnapshot;
   lastEventIso: string | null;
   recentCalls: CallLedgerEntry[];
 }
@@ -186,6 +183,8 @@ export function aggregatePulseReport(input: AggregateInput): AggregatedPulseRepo
       available: false,
       source: 'unavailable',
       summaryText: null,
+      fiveHour: null,
+      weekly: null,
     },
     lastEventIso,
     recentCalls,

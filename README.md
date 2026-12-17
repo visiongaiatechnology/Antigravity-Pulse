@@ -45,6 +45,27 @@
 
 ---
 
+## Optional: Enable Live 5h & Weekly Quota Limits (`agy` CLI)
+
+The Antigravity Desktop App does not expose a public plugin API for your remaining 5-hour or weekly plan quotas. To display your **5h Limit** and **Weekly Limit** percentages directly inside Antigravity Pulse, install the official **Antigravity CLI (`agy` >= v1.5.22)** and ensure `agy` is on your `PATH`:
+
+1. Download and install the Antigravity CLI from [antigravity.google/download](https://antigravity.google/download) (or your OS package instructions in the official CLI docs).
+2. Sign in once in your terminal:
+
+   ```bash
+   agy auth login
+   ```
+
+3. Verify that quota JSON output works:
+
+   ```bash
+   agy usage --json
+   ```
+
+Once `agy` is available on `PATH`, Antigravity Pulse automatically polls `agy usage --json` (with a 60-second cache) and shows your **5h Limit** and **Weekly Limit** bars in the top card. Without `agy`, it honestly displays *Not available (install agy CLI for quota)*.
+
+---
+
 ## Data Sources, Pricing & Limitations
 
 - **Token & Model Telemetry:** Parsed locally from `~/.gemini/antigravity/brain/<conversationId>/.system_generated/logs/transcript.jsonl`. Only `model`, `created_at`, `input_tokens`, `cache_read_tokens`, and `output_tokens` are read. Prompt text, thinking blocks, and tool arguments are **never** stored or transmitted.

@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { aggregatePulseReport, type AggregatedPulseReport } from '../core/aggregator.js';
+import { readAgyUsageSnapshot } from '../core/cli-adapter.js';
 import { PRICING_CATALOG_METADATA } from '../core/pricing-data.js';
 import {
   getDefaultBrainDir,
@@ -31,7 +32,10 @@ export interface PulsePayload {
 
 async function loadPulseData(requestedConversationId?: string): Promise<PulsePayload> {
   const brainDir = getDefaultBrainDir();
-  const discovered = await listAvailableTranscripts(brainDir, 25);
+  const [discovered, quota] = await Promise.all([
+    listAvailableTranscripts(brainDir, 25),
+    readAgyUsageSnapshot(),
+  ]);
 
   const sessions: PulseSessionListItem[] = discovered.map((s) => ({
     conversationId: s.conversationId,
@@ -46,6 +50,7 @@ async function loadPulseData(requestedConversationId?: string): Promise<PulsePay
         events: [],
         hasCacheReadData: false,
         hasCacheWriteData: false,
+        quota,
       }),
       sessions,
       pricingMetadata: PRICING_CATALOG_METADATA,
@@ -70,6 +75,7 @@ async function loadPulseData(requestedConversationId?: string): Promise<PulsePay
       events: parsed.events,
       hasCacheReadData: parsed.hasCacheReadData,
       hasCacheWriteData: parsed.hasCacheWriteData,
+      quota,
     });
 
     return {
@@ -85,6 +91,7 @@ async function loadPulseData(requestedConversationId?: string): Promise<PulsePay
         events: [],
         hasCacheReadData: false,
         hasCacheWriteData: false,
+        quota,
       }),
       sessions,
       pricingMetadata: PRICING_CATALOG_METADATA,

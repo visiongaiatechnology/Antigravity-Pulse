@@ -61,6 +61,28 @@
           <label for="session-select" id="session-label" class="meta-label">Session</label>
           <select id="session-select" class="session-select"></select>
         </div>
+
+        <div id="hero-quota-grid" class="hero-quota-grid hidden">
+          <div class="quota-mini">
+            <div class="quota-mini-head">
+              <span id="quota-5h-label" class="quota-mini-label">5h Limit</span>
+              <strong id="quota-5h-value" class="quota-mini-value">—</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="quota-5h-bar" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="quota-mini">
+            <div class="quota-mini-head">
+              <span id="quota-weekly-label" class="quota-mini-label">Weekly Limit</span>
+              <strong id="quota-weekly-value" class="quota-mini-value">—</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="quota-weekly-bar" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div id="hero-quota-unavailable" class="hero-quota-note"></div>
       </div>
     </section>
 

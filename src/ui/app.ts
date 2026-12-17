@@ -4,6 +4,7 @@ import {
   applyHostStyleVariables,
 } from '@modelcontextprotocol/ext-apps';
 import type { AggregatedPulseReport } from '../core/aggregator.js';
+import type { QuotaWindow } from '../core/cli-adapter.js';
 import {
   formatInteger,
   formatPercent,
@@ -59,6 +60,8 @@ function applyLocaleTexts(): void {
   el('label-output').textContent = t.bucketOutput;
   el('label-total').textContent = t.bucketTotal;
   el('label-quota').textContent = t.quotaLabel;
+  el('quota-5h-label').textContent = t.quotaFiveHourLabel;
+  el('quota-weekly-label').textContent = t.quotaWeeklyLabel;
   el('recent-title').textContent = t.recentCallsTitle;
   el('th-turn').textContent = t.colTurn;
   el('th-model').textContent = t.colModel;
@@ -70,6 +73,7 @@ function applyLocaleTexts(): void {
   if (!currentPayload) {
     el('status-text').textContent = t.statusNoData;
     el('val-quota').textContent = t.quotaUnavailable;
+    el('hero-quota-unavailable').textContent = t.quotaRequiresCli;
     el('empty-state-text').textContent = t.noSessionsFound;
   }
 
@@ -179,6 +183,26 @@ function renderPayload(payload: PulsePayload): void {
 
   el('val-output').textContent = formatInteger(r.tokens.output, currentLocale);
   el('val-total').textContent = formatInteger(r.tokens.total, currentLocale);
+
+  const heroQuotaGrid = el('hero-quota-grid');
+  const heroQuotaNote = el('hero-quota-unavailable');
+  const formatWindow = (w: QuotaWindow | null): string => {
+    if (!w) return '—';
+    return `${formatPercent(w.remainingPercent, currentLocale)} ${t.quotaLeftSuffix}`;
+  };
+
+  if (r.quota.available && (r.quota.fiveHour || r.quota.weekly)) {
+    heroQuotaGrid.classList.remove('hidden');
+    heroQuotaNote.classList.add('hidden');
+    el('quota-5h-value').textContent = formatWindow(r.quota.fiveHour);
+    el('quota-weekly-value').textContent = formatWindow(r.quota.weekly);
+    el('quota-5h-bar').style.width = `${r.quota.fiveHour ? r.quota.fiveHour.remainingPercent : 0}%`;
+    el('quota-weekly-bar').style.width = `${r.quota.weekly ? r.quota.weekly.remainingPercent : 0}%`;
+  } else {
+    heroQuotaGrid.classList.add('hidden');
+    heroQuotaNote.classList.remove('hidden');
+    heroQuotaNote.textContent = t.quotaRequiresCli;
+  }
 
   el('val-quota').textContent =
     r.quota.available && r.quota.summaryText ? r.quota.summaryText : t.quotaUnavailable;
