@@ -96,6 +96,26 @@ npm run package       # Create clean release/antigravity-pulse bundle
 
 ---
 
+## More VisionGaiaTechnology Projects
+
+### Pulse Telemetry Plugins
+| Product | Target Platform | Repository |
+|---|---|---|
+| **Antigravity Pulse** | Google Antigravity App (`MCP App`) | [`visiongaiatechnology/Antigravity-Pulse`](https://github.com/visiongaiatechnology/Antigravity-Pulse) |
+| **DeepSeek Pulse** | DeepSeek Harness | [`visiongaiatechnology/deepseek-pulse`](https://github.com/visiongaiatechnology/deepseek-pulse) |
+
+### The GeDefense Sovereign Fabric Across Platforms
+
+| Platform | Focus | Repository |
+|---|---|---|
+| **GeDefense Linux** | Kernel eBPF/XDP, L7 WAF, Host XDR, `AP-0`–`AP-9` Anti-Spyware | [`visiongaiatechnology/gedefense`](https://github.com/visiongaiatechnology/gedefense) |
+| **GeDefense Windows** | Local sovereign Defender/ASR/WFP/App Control, MHX EDR & Evidence | [`visiongaiatechnology/gedefensewin`](https://github.com/visiongaiatechnology/gedefensewin) |
+| **GeDefense Android** | Local VPN enforcement, XDR/EDR correlation & encrypted evidence | [`visiongaiatechnology/gedefenseandroid`](https://github.com/visiongaiatechnology/gedefenseandroid) |
+| **GeDefense Android TV** | TV/Google TV loopback VPN, traffic map & Kinetic-Lite containment | [`visiongaiatechnology/gedefense_androidtv`](https://github.com/visiongaiatechnology/gedefense_androidtv) |
+| **GeDefense WordPress** | AGPL-3.0 WP security suite (ZEUS WAF, AEGIS, TRINITY XDR, HADES) | [`visiongaiatechnology/gedefensewp`](https://github.com/visiongaiatechnology/gedefensewp) |
+
+---
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for third-party attributions and pricing source details.

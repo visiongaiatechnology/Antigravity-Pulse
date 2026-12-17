@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test dist-tests/**/*.test.js",
+    "test": "node scripts/run-tests.mjs",
     "test:build": "tsc -p tsconfig.test.json",
     "typecheck": "tsc --noEmit",
     "package": "node scripts/package-plugin.mjs"
