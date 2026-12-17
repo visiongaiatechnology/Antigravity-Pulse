@@ -23,6 +23,7 @@ async function packagePlugin() {
   const filesToCopy = [
     'plugin.json',
     'mcp_config.json',
+    'hooks.json',
     'README.md',
     'LICENSE',
     'NOTICE',

@@ -2,6 +2,11 @@
 
 All notable changes to **Antigravity Pulse** are documented in this file.
 
+## [0.1.4] - 2026-12-17
+
+### Added
+- Automatic active-chat tracking via Antigravity lifecycle hooks (`hooks.json` -> `dist/hook.mjs` on `SessionStart` and `PreInvocation`) plus an **Auto (Active Chat)** default mode in the session selector so the side panel follows new/active conversations automatically.
+
 ## [0.1.3] - 2026-12-17
 
 ### Fixed

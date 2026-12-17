@@ -46,7 +46,17 @@ async function build() {
     },
   });
 
-  console.log('Build complete: dist/ui.html and dist/server.mjs');
+  // 3. Bundle lightweight lifecycle hook for active conversation tracking
+  await esbuild.build({
+    entryPoints: [join(ROOT, 'src', 'server', 'hook.ts')],
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    target: ['node20'],
+    outfile: join(DIST, 'hook.mjs'),
+  });
+
+  console.log('Build complete: dist/ui.html, dist/server.mjs, and dist/hook.mjs');
 }
 
 build().catch((err) => {

@@ -24,13 +24,14 @@ interface PulsePayload {
   sessions: PulseSessionListItem[];
 }
 
-const app = new App({ name: 'Antigravity Pulse', version: '0.1.3' }, {});
+const app = new App({ name: 'Antigravity Pulse', version: '0.1.4' }, {});
 
 const AUTO_REFRESH_INTERVAL_MS = 5_000;
 
 let currentLocale: SupportedLocale = 'en';
 let userOverrodeLocale = false;
 let currentPayload: PulsePayload | null = null;
+let pinnedConversationId: string | null = null;
 let isRefreshing = false;
 let pollTimerId: number | null = null;
 
@@ -89,11 +90,17 @@ function renderPayload(payload: PulsePayload): void {
   // Populate session dropdown safely using textContent
   const sessionSelect = el<HTMLSelectElement>('session-select');
   sessionSelect.replaceChildren();
+  const activeShortId = r.conversationId && r.conversationId !== 'none'
+    ? (r.conversationId.length > 10 ? `${r.conversationId.slice(0, 8)}…` : r.conversationId)
+    : '—';
+
+  const autoOpt = document.createElement('option');
+  autoOpt.value = '';
+  autoOpt.textContent = `${t.sessionAutoLabel} · ${activeShortId}`;
+  autoOpt.selected = pinnedConversationId === null;
+  sessionSelect.appendChild(autoOpt);
+
   if (payload.sessions.length === 0) {
-    const opt = document.createElement('option');
-    opt.value = '';
-    opt.textContent = '—';
-    sessionSelect.appendChild(opt);
     sessionSelect.disabled = true;
   } else {
     sessionSelect.disabled = false;
@@ -108,7 +115,7 @@ function renderPayload(payload: PulsePayload): void {
         minute: '2-digit',
       }).format(new Date(s.lastModifiedIso));
       opt.textContent = `${shortId} (${dateStr})`;
-      opt.selected = s.conversationId === r.conversationId;
+      opt.selected = pinnedConversationId === s.conversationId;
       sessionSelect.appendChild(opt);
     }
   }
@@ -259,8 +266,7 @@ async function refreshTelemetry(conversationId?: string): Promise<void> {
 }
 
 function getSelectedConversationId(): string | undefined {
-  const select = el<HTMLSelectElement>('session-select');
-  return select.value || currentPayload?.report.conversationId || undefined;
+  return pinnedConversationId ?? undefined;
 }
 
 function startAutoRefresh(): void {
@@ -301,12 +307,12 @@ function wireEvents(): void {
 
   el<HTMLSelectElement>('session-select').addEventListener('change', (evt) => {
     const select = evt.currentTarget as HTMLSelectElement;
-    void refreshTelemetry(select.value || undefined);
+    pinnedConversationId = select.value ? select.value : null;
+    void refreshTelemetry(pinnedConversationId ?? undefined);
   });
 
   el<HTMLButtonElement>('refresh-btn').addEventListener('click', () => {
-    const select = el<HTMLSelectElement>('session-select');
-    void refreshTelemetry(select.value || undefined);
+    void refreshTelemetry(pinnedConversationId ?? undefined);
   });
 }
 

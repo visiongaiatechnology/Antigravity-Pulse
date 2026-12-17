@@ -1,0 +1,26 @@
+{
+  "antigravity-pulse-active-session": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node dist/hook.mjs",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node dist/hook.mjs",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

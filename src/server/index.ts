@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -30,11 +31,25 @@ export interface PulsePayload {
   pricingMetadata: typeof PRICING_CATALOG_METADATA;
 }
 
+async function readHookActiveSession(): Promise<{ conversationId: string; updatedAtMs: number } | null> {
+  try {
+    const raw = await readFile(join(homedir(), '.gemini', 'antigravity-pulse', 'active-session.json'), 'utf8');
+    const parsed = JSON.parse(raw) as { conversationId?: unknown; updatedAtMs?: unknown };
+    if (typeof parsed.conversationId === 'string' && typeof parsed.updatedAtMs === 'number') {
+      return { conversationId: parsed.conversationId, updatedAtMs: parsed.updatedAtMs };
+    }
+  } catch {
+    // Hook state file may not exist yet
+  }
+  return null;
+}
+
 async function loadPulseData(requestedConversationId?: string): Promise<PulsePayload> {
   const brainDir = getDefaultBrainDir();
-  const [discovered, quota] = await Promise.all([
+  const [discovered, quota, hookActive] = await Promise.all([
     listAvailableTranscripts(brainDir, 25),
     readAgyUsageSnapshot(),
+    requestedConversationId ? Promise.resolve(null) : readHookActiveSession(),
   ]);
 
   const sessions: PulseSessionListItem[] = discovered.map((s) => ({
@@ -45,7 +60,7 @@ async function loadPulseData(requestedConversationId?: string): Promise<PulsePay
   if (discovered.length === 0) {
     return {
       report: aggregatePulseReport({
-        conversationId: requestedConversationId ?? 'none',
+        conversationId: requestedConversationId ?? hookActive?.conversationId ?? 'none',
         dataSource: 'none',
         events: [],
         hasCacheReadData: false,
@@ -57,10 +72,15 @@ async function loadPulseData(requestedConversationId?: string): Promise<PulsePay
     };
   }
 
-  const target =
-    (requestedConversationId
-      ? discovered.find((s) => s.conversationId === requestedConversationId)
-      : undefined) ?? discovered[0]!;
+  let target = discovered[0]!;
+  if (requestedConversationId) {
+    target = discovered.find((s) => s.conversationId === requestedConversationId) ?? discovered[0]!;
+  } else if (hookActive) {
+    const hookMatch = discovered.find((s) => s.conversationId === hookActive.conversationId);
+    if (hookMatch && hookActive.updatedAtMs >= discovered[0]!.mtimeMs - 2_000) {
+      target = hookMatch;
+    }
+  }
 
   try {
     const parsed = await readTranscriptFile(
@@ -132,7 +152,7 @@ async function readBundledHtml(): Promise<string> {
 async function main(): Promise<void> {
   const server = new McpServer({
     name: 'antigravity-pulse',
-    version: '0.1.3',
+    version: '0.1.4',
   });
 
   server.registerResource(

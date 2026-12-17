@@ -32,6 +32,7 @@ export interface PulseMessages {
   serviceTierBatch: string;
   serviceTierFlex: string;
   sessionSelectorLabel: string;
+  sessionAutoLabel: string;
   refreshButton: string;
   recentCallsTitle: string;
   colTurn: string;
@@ -77,6 +78,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Batch (-50%)',
     serviceTierFlex: 'Flex (-50%)',
     sessionSelectorLabel: 'Session',
+    sessionAutoLabel: 'Auto (Active Chat)',
     refreshButton: 'Refresh',
     recentCallsTitle: 'Recent Turns (Metadata Only)',
     colTurn: 'Turn',
@@ -120,6 +122,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Batch (-50 %)',
     serviceTierFlex: 'Flex (-50 %)',
     sessionSelectorLabel: 'Session',
+    sessionAutoLabel: 'Auto (Aktiver Chat)',
     refreshButton: 'Aktualisieren',
     recentCallsTitle: 'Letzte Aufrufe (nur Metadaten)',
     colTurn: 'Aufruf',
@@ -163,6 +166,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: '批处理 (-50%)',
     serviceTierFlex: '弹性 (-50%)',
     sessionSelectorLabel: '会话',
+    sessionAutoLabel: '自动（当前对话）',
     refreshButton: '刷新',
     recentCallsTitle: '近期调用（仅元数据）',
     colTurn: '轮次',
@@ -206,6 +210,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'バッチ (-50%)',
     serviceTierFlex: 'フレックス (-50%)',
     sessionSelectorLabel: 'セッション',
+    sessionAutoLabel: '自動（アクティブ）',
     refreshButton: '更新',
     recentCallsTitle: '最近の呼び出し（メタデータのみ）',
     colTurn: '回',
@@ -249,6 +254,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Lote (-50%)',
     serviceTierFlex: 'Flex (-50%)',
     sessionSelectorLabel: 'Sesión',
+    sessionAutoLabel: 'Auto (Chat activo)',
     refreshButton: 'Actualizar',
     recentCallsTitle: 'Turnos recientes (solo metadatos)',
     colTurn: 'Turno',
@@ -292,6 +298,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Lot (-50%)',
     serviceTierFlex: 'Flex (-50%)',
     sessionSelectorLabel: 'Session',
+    sessionAutoLabel: 'Auto (Chat actif)',
     refreshButton: 'Actualiser',
     recentCallsTitle: 'Appels récents (métadonnées seules)',
     colTurn: 'Tour',
@@ -335,6 +342,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Batch (-50%)',
     serviceTierFlex: 'Flex (-50%)',
     sessionSelectorLabel: 'Сессия',
+    sessionAutoLabel: 'Авто (активный чат)',
     refreshButton: 'Обновить',
     recentCallsTitle: 'Последние вызовы (только метаданные)',
     colTurn: 'Шаг',
@@ -378,6 +386,7 @@ export const TRANSLATIONS: Record<SupportedLocale, PulseMessages> = {
     serviceTierBatch: 'Lote (-50%)',
     serviceTierFlex: 'Flex (-50%)',
     sessionSelectorLabel: 'Sessão',
+    sessionAutoLabel: 'Auto (Chat ativo)',
     refreshButton: 'Atualizar',
     recentCallsTitle: 'Chamadas recentes (só metadados)',
     colTurn: 'Turno',
