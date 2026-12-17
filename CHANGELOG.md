@@ -2,6 +2,13 @@
 
 All notable changes to **Antigravity Pulse** are documented in this file.
 
+## [0.1.1] - 2026-12-17
+
+### Added
+- 5-second visibility-aware live auto-refresh polling in the Pulse UI (`src/ui/app.ts`).
+- Live **5h Limit** and **Weekly Limit** quota bars in the top hero card powered by the official `agy usage --json` CLI (`command.data.groups[].buckets[]` schema, 60s cache, automatic default binary path detection for Windows/Unix).
+- English `README.md` Beta & Security notice plus step-by-step `agy` CLI installation guide.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
