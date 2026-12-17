@@ -2,6 +2,11 @@
 
 All notable changes to **Antigravity Pulse** are documented in this file.
 
+## [0.1.3] - 2026-12-17
+
+### Fixed
+- GitHub Actions CI & Release workflows now clone directly via `git` to support SHA-256 Git repositories cleanly.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added

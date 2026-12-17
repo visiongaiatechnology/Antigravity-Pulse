@@ -132,7 +132,7 @@ async function readBundledHtml(): Promise<string> {
 async function main(): Promise<void> {
   const server = new McpServer({
     name: 'antigravity-pulse',
-    version: '0.1.2',
+    version: '0.1.3',
   });
 
   server.registerResource(

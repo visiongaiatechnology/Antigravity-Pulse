@@ -24,7 +24,7 @@ interface PulsePayload {
   sessions: PulseSessionListItem[];
 }
 
-const app = new App({ name: 'Antigravity Pulse', version: '0.1.2' }, {});
+const app = new App({ name: 'Antigravity Pulse', version: '0.1.3' }, {});
 
 const AUTO_REFRESH_INTERVAL_MS = 5_000;
 
